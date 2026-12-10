@@ -181,7 +181,7 @@ public class Tao: NSObject {
 
     public var fullString: String {
         get {
-            "道歷\(yearInChinese)年，天運\(_lunar.yearInGanZhi)年，\(_lunar.monthInGanZhi)月，\(_lunar.dayInGanZhi)日。\(monthInChinese)月\(dayInChinese)日，\(_lunar.timeZhi)時。"
+            "道曆\(yearInChinese)年，天運\(_lunar.yearInGanZhi)年，\(_lunar.monthInGanZhi)月，\(_lunar.dayInGanZhi)日。\(monthInChinese)月\(dayInChinese)日，\(_lunar.timeZhi)時。"
         }
     }
 

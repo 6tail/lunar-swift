@@ -68,6 +68,12 @@ public class Solar: NSObject {
         if second < 0 || second > 59 {
             fatalError("wrong second \(second)")
         }
+        if 1582 != year || 10 != month {
+            let days = SolarUtil.getDaysOfMonth(year: year, month: month)
+            if day > days {
+                fatalError("only \(days) days in solar year \(year) month \(month)")
+            }
+        }
         _year = year
         _month = month
         _day = day

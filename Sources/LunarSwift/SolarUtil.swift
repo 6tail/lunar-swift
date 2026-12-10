@@ -217,7 +217,11 @@ public class SolarUtil {
     }
 
     public class func getWeeksOfMonth(year: Int, month: Int, start: Int) -> Int {
-        Int(ceil(Double(getDaysOfMonth(year: year, month: month) + Solar.fromYmdHms(year: year, month: month, day: 1).week - start) / Double(7)))
+        var offset = Solar.fromYmdHms(year: year, month: month, day: 1).week - start
+        if offset < 0 {
+            offset += 7
+        }
+        return Int(ceil(Double(getDaysOfMonth(year: year, month: month) + offset) / Double(7)))
     }
 
     public class func getWeek(year: Int, month: Int, day: Int) -> Int {
