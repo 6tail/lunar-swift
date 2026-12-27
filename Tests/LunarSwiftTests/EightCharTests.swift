@@ -100,4 +100,14 @@ final class EightCharTests: XCTestCase {
         expected.append("1986-05-04 23:00:00")
         XCTAssertEqual(actual, expected)
     }
+
+    func test10() throws {
+        let daYun = Solar.fromYmdHms(year: 2018, month: 6, day: 11, hour: 9, minute: 30).lunar.eightChar.getYun(gender: 0, sect: 2).getDaYun()
+        XCTAssertEqual(daYun[0].ganZhi, "")
+        XCTAssertEqual(daYun[0].xun, "")
+        XCTAssertEqual(daYun[0].xunKong, "")
+        XCTAssertEqual(daYun[1].ganZhi, "丁巳")
+        XCTAssertEqual(daYun[1].xun, "甲寅")
+        XCTAssertEqual(daYun[1].xunKong, "子丑")
+    }
 }

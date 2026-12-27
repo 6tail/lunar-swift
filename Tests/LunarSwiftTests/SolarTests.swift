@@ -68,4 +68,16 @@ final class SolarTests: XCTestCase {
         XCTAssertEqual(Solar.fromYmdHms(year: 2023, month: 8, day: 31).nextYear(years: 2).description, "2025-08-31")
     }
 
+    func test17() throws {
+        XCTAssertEqual(Solar.fromYmdHms(year: 2025, month: 1, day: 28).getSalaryRate(), 3)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2026, month: 2, day: 16).getSalaryRate(), 3)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2025, month: 5, day: 2).getSalaryRate(), 3)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2026, month: 5, day: 2).getSalaryRate(), 3)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2026, month: 2, day: 15).getSalaryRate(), 2)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2026, month: 2, day: 20).getSalaryRate(), 2)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2026, month: 5, day: 3).getSalaryRate(), 2)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2024, month: 2, day: 9).getSalaryRate(), 1)
+        XCTAssertEqual(Solar.fromYmdHms(year: 2024, month: 5, day: 2).getSalaryRate(), 2)
+    }
+
 }

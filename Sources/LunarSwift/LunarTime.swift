@@ -160,7 +160,12 @@ public class LunarTime: NSObject {
     public var nineStar: NineStar {
         let solarYmd = lunar.solar.ymd
         let jieQi = lunar.jieQiTable
-        let asc = solarYmd >= jieQi["冬至"]!.ymd && solarYmd < jieQi["夏至"]!.ymd
+        var asc = false
+        if solarYmd >= jieQi["冬至"]!.ymd && solarYmd < jieQi["夏至"]!.ymd {
+            asc = true
+        } else if solarYmd >= jieQi["DONG_ZHI"]!.ymd {
+            asc = true
+        }
         var start = asc ? 7 : 3
         if "子午卯酉".contains(lunar.dayZhi) {
             start = asc ? 1 : 9

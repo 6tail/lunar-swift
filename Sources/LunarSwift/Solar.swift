@@ -147,9 +147,9 @@ public class Solar: NSObject {
         }
         if hour > 23 {
             hour -= 24
-            day += 1
+            return Solar.fromYmdHms(year: year, month: month, day: day, hour: hour, minute: minute, second: second).nextDay(days: 1)
         }
-        return Solar(year: year, month: month, day: day, hour: hour, minute: minute, second: second)
+        return Solar.fromYmdHms(year: year, month: month, day: day, hour: hour, minute: minute, second: second)
     }
 
     public class func fromBaZi(yearGanZhi: String, monthGanZhi: String, dayGanZhi: String, timeGanZhi: String, sect: Int = 2, baseYear: Int = 1900) -> [Solar] {
@@ -500,8 +500,14 @@ public class Solar: NSObject {
         if _month == 5 && _day == 1 {
             return 3
         }
+        if _year >= 2025 && _month == 5 && _day == 2 {
+            return 3
+        }
         // 国庆
         if _month == 10 && _day >= 1 && _day <= 3 {
+            return 3
+        }
+        if _year >= 2025 && abs(lunar.month) == 12 && lunar.day >= 29 && lunar.year != lunar.next(days: 1).year {
             return 3
         }
         // 春节

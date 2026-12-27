@@ -92,13 +92,13 @@ public class DaYun: NSObject {
 
     public var xun: String {
         get {
-            LunarUtil.getXun(ganZhi: ganZhi)
+            _index < 1 ? "" : LunarUtil.getXun(ganZhi: ganZhi)
         }
     }
 
     public var xunKong: String {
         get {
-            LunarUtil.getXunKong(ganZhi: ganZhi)
+            _index < 1 ? "" : LunarUtil.getXunKong(ganZhi: ganZhi)
         }
     }
 
