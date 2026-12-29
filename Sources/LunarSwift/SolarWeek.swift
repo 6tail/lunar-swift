@@ -65,7 +65,12 @@ public class SolarWeek: NSObject {
             {
                 offset += 7
             }
-            return Int(ceil(Double(_day + offset) / Double(7)))
+            var day = _day
+            if 1582 == _year && 10 == _month && day >= 15
+            {
+                day -= 10
+            }
+            return Int(ceil(Double(day + offset) / Double(7)))
         }
     }
 
@@ -169,7 +174,8 @@ public class SolarWeek: NSObject {
                         }
                         else
                         {
-                            c = Solar(year: week.year, month: week.month, day: SolarUtil.getDaysOfMonth(year: week.year, month: week.month))
+                            let days = SolarUtil.getDaysOfMonth(year: week.year, month: week.month)
+                            c = Solar(year: week.year, month: week.month, day: 1).next(days: days - 1)
                             week = SolarWeek(year: c.year, month: c.month, day: c.day, start: _start)
                         }
                     }

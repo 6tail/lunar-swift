@@ -97,7 +97,7 @@ final class EightCharTests: XCTestCase {
         }
         
         var expected = [String]()
-        expected.append("1986-05-04 23:00:00")
+        expected.append("1986-05-05 00:00:00")
         XCTAssertEqual(actual, expected)
     }
 
@@ -109,5 +109,16 @@ final class EightCharTests: XCTestCase {
         XCTAssertEqual(daYun[1].ganZhi, "丁巳")
         XCTAssertEqual(daYun[1].xun, "甲寅")
         XCTAssertEqual(daYun[1].xunKong, "子丑")
+    }
+
+    func test11() throws {
+        func convert(_ ganZhi: String, _ sect: Int) -> [String] {
+            let parts = ganZhi.split(separator: " ").map(String.init)
+            return Solar.fromBaZi(yearGanZhi: parts[0], monthGanZhi: parts[1], dayGanZhi: parts[2], timeGanZhi: parts[3], sect: sect, baseYear: 2000).map { $0.ymdhms }
+        }
+        XCTAssertEqual(convert("乙未 戊寅 辛巳 戊子", 2), ["2015-03-06 00:00:00"])
+        XCTAssertEqual(convert("乙未 庚辰 壬午 壬寅", 1), ["2015-05-06 03:00:00"])
+        XCTAssertEqual(convert("乙未 庚辰 壬午 壬寅", 2), ["2015-05-06 03:00:00"])
+        XCTAssertEqual(convert("乙未 辛巳 壬午 壬寅", 2), ["2015-05-06 04:00:00"])
     }
 }

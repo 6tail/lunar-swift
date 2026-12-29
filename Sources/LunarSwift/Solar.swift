@@ -113,7 +113,7 @@ public class Solar: NSObject {
         d -= Int(365.25 * Double(year))
         var month = Int(Double(d) / 30.601)
         d -= Int(30.601 * Double(month))
-        var day = d
+        let day = d
         if month > 13
         {
             month -= 13
@@ -210,12 +210,17 @@ public class Solar: NSObject {
                         }
                         // 验证一下
                         var solar = Solar.fromYmdHms(year: solarTime.year, month: solarTime.month, day: solarTime.day, hour: hour, minute: mi, second: s)
-                        if d == 30 {
+                        var lunar = solar.lunar
+                        var dgz = (2 == sect) ? lunar.dayInGanZhiExact2 : lunar.dayInGanZhiExact
+                        var matched = lunar.yearInGanZhiExact == yearGanZhi && lunar.monthInGanZhiExact == monthGanZhi && dgz == dayGanZhi && lunar.timeInGanZhi == timeGanZhi
+                        if !matched && d >= 29 {
+                            // 下一节令当天(两节令相隔29至32天)，整点可能已过节令，往前推1小时再验证
                             solar = solar.nextHour(hours: -1)
+                            lunar = solar.lunar
+                            dgz = (2 == sect) ? lunar.dayInGanZhiExact2 : lunar.dayInGanZhiExact
+                            matched = lunar.yearInGanZhiExact == yearGanZhi && lunar.monthInGanZhiExact == monthGanZhi && dgz == dayGanZhi && lunar.timeInGanZhi == timeGanZhi
                         }
-                        let lunar = solar.lunar
-                        let dgz = (2 == sect) ? lunar.dayInGanZhiExact2 : lunar.dayInGanZhiExact
-                        if lunar.yearInGanZhiExact == yearGanZhi && lunar.monthInGanZhiExact == monthGanZhi && dgz == dayGanZhi && lunar.timeInGanZhi == timeGanZhi
+                        if matched
                         {
                             l.append(solar)
                         }

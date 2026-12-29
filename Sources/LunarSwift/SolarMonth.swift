@@ -54,13 +54,9 @@ public class SolarMonth: NSObject {
     public func getWeeks(start: Int) -> [SolarWeek] {
         var l = [SolarWeek]()
         var week = SolarWeek.fromYmd(year: _year, month: _month, day: 1, start: start)
-        while true {
+        while week.year == _year && week.month == _month {
             l.append(week)
-            week = week.next(weeks: 1, separateMonth: false)
-            let firstDay = week.firstDay
-            if firstDay.year > _year || firstDay.month > _month {
-                break
-            }
+            week = week.next(weeks: 1, separateMonth: true)
         }
         return l
     }
